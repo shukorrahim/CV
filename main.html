@@ -2,114 +2,173 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Ts. Dr. Mohamad Shukor - Academic Profile</title>
-    <meta name="description" content="Academic profile of Ts. Dr. Mohamad Shukor Bin Abdul Rahim, Senior Lecturer, Faculty of Electrical Engineering & Technology, Universiti Malaysia Perlis.">
+    <meta name="description" content="Academic profile of Ts. Dr. Mohamad Shukor Bin Abdul Rahim, Senior Lecturer, Faculty of Electrical Engineering &amp; Technology, Universiti Malaysia Perlis.">
+    <meta name="theme-color" content="#1f3a63">
+    <script>document.documentElement.classList.add('js');</script>
     <style>
         :root {
-            --ink: #14233a;
-            --muted: #55647a;
-            --line: #dfe5ec;
-            --tint: #f3f6fa;
-            --blue: #1c55a5;
-            --sun: #f2b632;
-            --nav: 60px;
+            --ink: #172033; --muted: #56637a; --line: #dbe2ea; --navy: #1f3a63; --page: #f2f4f9;
+            --sun: #f7bd3b; --nav: 58px;
+            --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) + 8px); }
-        body {
-            font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
-            color: var(--ink);
-            background: #fff;
-            line-height: 1.6;
-        }
-        a { color: var(--blue); }
-        a:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 3px; }
-        .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+        html { scroll-behavior: smooth; scroll-padding-top: var(--nav); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--page); line-height: 1.5; }
+        ul { list-style: none; }
+        a { color: #1c55a5; }
+        a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+        .wrap { max-width: 1080px; margin: 0 auto; padding-left: calc(22px + var(--safe-l)); padding-right: calc(22px + var(--safe-r)); }
 
         /* Menu */
-        .nav { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
-        .nav ul { display: flex; justify-content: space-between; list-style: none; height: var(--nav); overflow-x: auto; scrollbar-width: none; }
+        .nav { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+        .nav ul { position: relative; display: flex; justify-content: space-between; height: var(--nav); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
         .nav ul::-webkit-scrollbar { display: none; }
-        .nav a {
-            display: flex; align-items: center; height: 100%; padding: 0 10px;
-            color: var(--muted); text-decoration: none; white-space: nowrap;
-            font-size: .95rem; border-bottom: 3px solid transparent;
-        }
+        .nav a { display: flex; align-items: center; height: 100%; padding: 0 11px; color: var(--muted); text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent; transition: color .2s, border-color .2s; }
         .nav a:hover { color: var(--ink); }
-        .nav a.active { color: var(--ink); font-weight: 600; border-bottom-color: var(--sun); }
+        .nav a.active { color: var(--navy); font-weight: 600; border-bottom-color: var(--sun); }
 
         /* Intro */
-        .intro { background: var(--ink); color: #fff; }
-        .intro .wrap { display: grid; grid-template-columns: 1fr 290px; gap: 56px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
-        h1 { font-size: clamp(1.9rem, 4.4vw, 3.1rem); line-height: 1.14; font-weight: 650; letter-spacing: -.02em; text-wrap: balance; }
-        .role { margin-top: 20px; font-size: 1.2rem; font-weight: 600; color: var(--sun); }
-        .faculty { color: #c9d4e3; }
-        .links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 28px; }
-        .links a { color: #fff; text-underline-offset: 5px; text-decoration-color: #7f93b0; }
-        .links a:hover { text-decoration-color: var(--sun); }
-        .photo { position: relative; overflow: hidden; aspect-ratio: 5 / 6; border-radius: 12px; }
-        .photo img { position: absolute; width: 190%; left: -86%; top: -67%; }
+        .intro { background: var(--navy); color: #fff; }
+        .intro .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; align-items: center; padding-top: 56px; padding-bottom: 56px; }
+        h1 { font-size: clamp(1.8rem, 4.4vw, 3rem); line-height: 1.15; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+        .role { margin-top: 18px; font-size: 1.15rem; font-weight: 600; }
+        .typing { min-height: 1.5em; font-size: clamp(1.1rem, 2.6vw, 1.5rem); font-weight: 600; color: var(--sun); }
+        .caret { display: inline-block; width: 3px; height: 1.05em; margin-left: 3px; vertical-align: -.15em; background: var(--sun); animation: blink 1s steps(1) infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .faculty { margin-top: 10px; color: #cdd8e8; }
+        .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+        .links a, .profiles a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; text-decoration: none; font-weight: 600; transition: transform .2s, background-color .2s; }
+        .links a { color: #fff; border: 1px solid #6f87aa; }
+        .photo { position: relative; overflow: hidden; aspect-ratio: 5 / 6; border-radius: 16px; }
+        .photo img { position: absolute; width: 190%; height: auto; left: -86%; top: -67%; transform-origin: 70% 45%; transition: transform .5s; }
 
         /* Sections */
-        section { padding: 56px 0; border-bottom: 1px solid var(--line); }
-        section .wrap { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 40px; }
-        h2 { font-size: 1.5rem; line-height: 1.3; font-weight: 650; letter-spacing: -.01em; }
-        h3 { font-size: 1.05rem; font-weight: 650; margin: 36px 0 8px; }
-        h3:first-child { margin-top: 4px; }
-        table { width: 100%; border-collapse: collapse; }
-        th { text-align: left; font-size: .87rem; font-weight: 600; color: var(--muted); padding: 6px 16px 8px 0; border-bottom: 1px solid var(--ink); }
-        td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-        td:first-child { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
-        .note { margin-top: 16px; color: var(--muted); }
-        .areas { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-        .areas li { background: var(--tint); border-radius: 10px; padding: 20px; font-weight: 600; }
-        .plain { list-style: none; }
-        .profiles { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-        .pubs { list-style: none; }
-        .pubs li { display: grid; grid-template-columns: 64px minmax(0, 1fr); padding: 13px 0; border-bottom: 1px solid var(--line); }
-        .pubs time { color: var(--muted); font-variant-numeric: tabular-nums; }
-        .tag { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 5px; background: #fdf0cc; color: #5e4300; font-size: .82rem; font-weight: 600; white-space: nowrap; }
-        dl { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px 16px; }
-        dt { color: var(--muted); }
-        dd { overflow-wrap: anywhere; }
-        footer { padding: 32px 0; color: var(--muted); font-size: .92rem; }
+        section { padding: 48px 0 8px; }
+        h2 { font-size: 1.65rem; line-height: 1.3; letter-spacing: -.01em; color: var(--navy); margin-bottom: 16px; }
+        h3 { font-size: 1.05rem; margin: 26px 0 10px; }
+        h2 + h3 { margin-top: 0; }
+        .note { margin-top: 14px; color: var(--muted); }
+        .profiles { display: flex; flex-wrap: wrap; gap: 10px; }
+        .profiles a { background: #fff; border: 1px solid var(--line); }
+
+        /* Boards */
+        .board { border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+        .bar { display: flex; justify-content: space-between; gap: 16px; padding: 12px 18px 12px 80px; border-radius: 15px 15px 0 0; background: var(--navy); color: #fff; font-weight: 600; }
+        .bar span:last-child { width: 190px; }
+        .item {
+            display: grid; grid-template-columns: 62px minmax(0, 1fr) 190px; gap: 0 18px; align-items: center;
+            position: relative; width: 100%; padding: 0 18px 0 0; border: 0; border-top: 1px solid var(--line);
+            font: inherit; color: inherit; text-align: left; cursor: pointer; -webkit-appearance: none; appearance: none;
+            background: var(--tint); -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+            transition: transform .22s ease, box-shadow .22s ease, border-radius .22s ease;
+        }
+        .board li:last-child .item { border-radius: 0 0 15px 15px; }
+        .board li:last-child .ico { border-bottom-left-radius: 15px; }
+        .item.green { --tint: #f0faf5; --a: #12793f; --b: #19914f; }
+        .item.blue { --tint: #f3f7fd; --a: #1f4f8f; --b: #2c69b5; }
+        .item.orange { --tint: #fff6ea; --a: #a84300; --b: #c25500; }
+        .ico { display: grid; place-items: center; align-self: stretch; font-size: 1.6rem; background: linear-gradient(160deg, var(--a), var(--b)); }
+        .main { padding: 14px 0; }
+        .t, .s, .n { display: block; }
+        .t { font-weight: 650; line-height: 1.4; }
+        .s, .n { font-size: .93rem; color: var(--muted); }
+        .s { margin-top: 2px; }
+        .pill { display: inline-block; padding: 3px 13px; border-radius: 99px; background: linear-gradient(90deg, var(--a), var(--b)); color: #fff; font-size: .9rem; font-weight: 600; }
+        .n { margin-top: 4px; color: var(--ink); }
+
+        /* Cards */
+        .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .cards.contact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .cards li { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 18px; background: #fff; border: 1px solid var(--line); border-radius: 16px; font-weight: 600; transition: transform .22s ease, box-shadow .22s ease; overflow-wrap: anywhere; }
+        .cards li > span { font-size: 1.6rem; flex: none; }
+        .cards a { padding: 10px 0; }
+
+        /* Frosted popups */
+        .glass { color: var(--ink); background: rgba(255, 255, 255, .8); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); border: 1px solid rgba(255, 255, 255, .9); border-radius: 18px; box-shadow: 0 18px 50px rgba(18, 34, 66, .28); }
+        .glass h4 { font-size: 1.05rem; line-height: 1.4; color: var(--navy); }
+        .glass dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin-top: 12px; font-size: .95rem; }
+        .glass dt { color: #45526a; }
+        .glass dd { font-weight: 600; overflow-wrap: anywhere; }
+        #peek { position: fixed; z-index: 30; left: 0; top: 0; width: 360px; padding: 18px 20px; pointer-events: none; opacity: 0; visibility: hidden; scale: .94; transition: opacity .18s, scale .18s, visibility .18s; }
+        #peek.on { opacity: 1; visibility: visible; scale: 1; }
+        #popup { width: min(560px, calc(100vw - 32px)); max-height: 84vh; max-height: 84dvh; margin: auto; padding: 24px; overflow-y: auto; overscroll-behavior: contain; }
+        #popup::backdrop { background: rgba(20, 36, 66, .38); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
+        #popup[open] { animation: pop .26s cubic-bezier(.2, .9, .3, 1.15); }
+        @keyframes pop { from { opacity: 0; transform: scale(.9) translateY(14px); } }
+        #popup h4 { font-size: 1.2rem; }
+        .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .actions > * { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 12px; border: 1px solid var(--navy); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+        .actions a { background: var(--navy); color: #fff; }
+        .actions button { background: transparent; color: var(--navy); }
+
+        footer { margin-top: 48px; padding: 28px 0 calc(28px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); }
+
+        /* Zoom under the cursor (mouse only); a small press effect on touch */
+        @media (hover: hover) and (pointer: fine) {
+            .item:hover { transform: scale(1.025); z-index: 2; border-radius: 12px; box-shadow: 0 10px 28px rgba(18, 34, 66, .2); }
+            .item:hover .ico { border-radius: 12px 0 0 12px; }
+            .cards li:hover { transform: scale(1.04); box-shadow: 0 10px 28px rgba(18, 34, 66, .16); }
+            .links a:hover, .profiles a:hover { transform: scale(1.05); }
+            .links a:hover { background: rgba(255, 255, 255, .14); }
+            .photo:hover img { transform: scale(1.05); }
+        }
+        .item:active { transform: scale(.985); }
+
+        /* Reveal on scroll */
+        .js .rise { opacity: 0; translate: 0 18px; }
+        .js .rise.in { opacity: 1; translate: 0 0; transition: opacity .5s ease, translate .5s ease; }
+        h2 .ch { opacity: 0; }
+        h2 .ch.on { opacity: 1; }
 
         @media (max-width: 800px) {
-            .intro .wrap { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; padding-bottom: 40px; }
-            .photo { width: 190px; order: -1; }
-            section { padding: 40px 0; }
-            section .wrap { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-            .areas { grid-template-columns: 1fr; gap: 10px; }
-            .areas li { padding: 14px 16px; }
+            .intro .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 32px; padding-bottom: 36px; }
+            .photo { width: 180px; order: -1; }
+            .cards, .cards.contact { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+            .cards li { min-height: 62px; }
         }
-        @media (max-width: 560px) {
-            .wrap { padding: 0 18px; }
-            thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-            tr, td { display: block; }
-            tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
-            td { padding: 0; border: 0; }
-            dl { grid-template-columns: 1fr; gap: 0; }
-            dd { margin-bottom: 12px; }
+        @media (max-width: 640px) {
+            .wrap { padding-left: calc(16px + var(--safe-l)); padding-right: calc(16px + var(--safe-r)); }
+            section { padding-top: 38px; }
+            .bar { padding: 11px 16px 11px 64px; }
+            .bar span:last-child { display: none; }
+            .item { grid-template-columns: 50px minmax(0, 1fr); gap: 0 14px; padding-right: 14px; }
+            .ico { grid-row: 1 / 3; font-size: 1.35rem; }
+            .main { padding: 13px 0 8px; }
+            .side { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding-bottom: 14px; }
+            .n { margin: 0; }
+            html:has(dialog[open]) { overflow: hidden; }
+            /* Popup becomes a bottom sheet */
+            #popup { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 22px 22px 0 0; padding: 24px 20px calc(20px + env(safe-area-inset-bottom, 0px)); }
+            @keyframes pop { from { transform: translateY(100%); } }
+            .glass dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+            .glass dd { margin-bottom: 10px; }
+            .actions > * { flex: 1 1 130px; }
         }
-        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-        @media print { .nav { display: none; } section { padding: 20px 0; } tr, .pubs li { break-inside: avoid; } }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+        @media print {
+            .nav, #peek, .typing { display: none; }
+            .js .rise, h2 .ch { opacity: 1; translate: none; }
+            .item { break-inside: avoid; }
+        }
     </style>
 </head>
 <body>
     <nav class="nav" aria-label="Sections">
-        <div class="wrap">
-            <ul>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#expertise">Expertise</a></li>
-                <li><a href="#awards">Awards</a></li>
-                <li><a href="#research">Research</a></li>
-                <li><a href="#publications">Publications</a></li>
-                <li><a href="#teaching">Teaching</a></li>
-                <li><a href="#supervision">Supervision</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
+        <div class="wrap"><ul>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#expertise">Expertise</a></li>
+            <li><a href="#awards">Awards</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#teaching">Teaching</a></li>
+            <li><a href="#supervision">Supervision</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul></div>
     </nav>
 
     <header class="intro">
@@ -117,6 +176,7 @@
             <div>
                 <h1>Ts. Dr. Mohamad Shukor Bin Abdul Rahim</h1>
                 <p class="role">Senior Lecturer</p>
+                <p class="typing" aria-hidden="true"><span id="typed">Renewable Energy</span><i class="caret"></i></p>
                 <p class="faculty">Faculty of Electrical Engineering &amp; Technology (FKTE)<br>Universiti Malaysia Perlis</p>
                 <div class="links">
                     <a href="mailto:mshukorrahim@unimap.edu.my">Email</a>
@@ -125,150 +185,345 @@
                     <a href="https://www.researchgate.net/profile/Mohamad-Abdul-Rahim" target="_blank" rel="noopener">ResearchGate</a>
                 </div>
             </div>
-            <div class="photo"><img src="images/profile.jpg" alt="Ts. Dr. Mohamad Shukor standing in front of solar panels"></div>
+            <div class="photo"><img src="images/profile-web.jpg" width="800" height="1280" alt="Ts. Dr. Mohamad Shukor standing in front of solar panels"></div>
         </div>
     </header>
 
     <main>
         <section id="education"><div class="wrap">
             <h2>Education</h2>
-            <div>
-                <table>
-                    <thead><tr><th>Year</th><th>Degree</th><th>University</th></tr></thead>
-                    <tbody>
-                        <tr><td>2025</td><td>Doctor of Philosophy (Electrical System Engineering)</td><td>Universiti Malaysia Perlis</td></tr>
-                        <tr><td>2016</td><td>M.Sc. (Electrical System Engineering)</td><td>Universiti Malaysia Perlis</td></tr>
-                        <tr><td>2014</td><td>B.Eng (Hons) (Electrical System Engineering)</td><td>Universiti Malaysia Perlis</td></tr>
-                        <tr><td>2011</td><td>Dip. (Electrical System Engineering)</td><td>Universiti Malaysia Perlis</td></tr>
-                    </tbody>
-                </table>
+            <div class="board">
+                <div class="bar" aria-hidden="true"><span>Degree</span><span>Level</span></div>
+                <ul>
+                <li><button type="button" class="item green" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🎓</span>
+                    <span class="main"><span class="t">Doctor of Philosophy (Electrical System Engineering)</span><span class="s">Universiti Malaysia Perlis</span></span>
+                    <span class="side"><span class="pill">PhD</span><span class="n">2025</span></span>
+                    <span class="more" hidden><span data-k="Year">2025</span><span data-k="University">Universiti Malaysia Perlis</span><span data-k="Field">Electrical System Engineering</span></span>
+                </button></li>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">📘</span>
+                    <span class="main"><span class="t">M.Sc. (Electrical System Engineering)</span><span class="s">Universiti Malaysia Perlis</span></span>
+                    <span class="side"><span class="pill">Master</span><span class="n">2016</span></span>
+                    <span class="more" hidden><span data-k="Year">2016</span><span data-k="University">Universiti Malaysia Perlis</span><span data-k="Field">Electrical System Engineering</span></span>
+                </button></li>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">📗</span>
+                    <span class="main"><span class="t">B.Eng (Hons) (Electrical System Engineering)</span><span class="s">Universiti Malaysia Perlis</span></span>
+                    <span class="side"><span class="pill">Degree</span><span class="n">2014</span></span>
+                    <span class="more" hidden><span data-k="Year">2014</span><span data-k="University">Universiti Malaysia Perlis</span><span data-k="Field">Electrical System Engineering</span></span>
+                </button></li>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">📙</span>
+                    <span class="main"><span class="t">Dip. (Electrical System Engineering)</span><span class="s">Universiti Malaysia Perlis</span></span>
+                    <span class="side"><span class="pill">Diploma</span><span class="n">2011</span></span>
+                    <span class="more" hidden><span data-k="Year">2011</span><span data-k="University">Universiti Malaysia Perlis</span><span data-k="Field">Electrical System Engineering</span></span>
+                </button></li>
+                </ul>
             </div>
         </div></section>
 
         <section id="expertise"><div class="wrap">
             <h2>Research Expertise</h2>
-            <ul class="areas">
-                <li>Renewable Energy</li>
-                <li>Control, Sensors &amp; Instrumentation</li>
-                <li>Artificial Intelligence and Optimization</li>
+            <ul class="cards">
+                <li><span aria-hidden="true">🌞</span>Renewable Energy</li>
+                <li><span aria-hidden="true">🎛️</span>Control, Sensors &amp; Instrumentation</li>
+                <li><span aria-hidden="true">🧠</span>Artificial Intelligence and Optimization</li>
             </ul>
         </div></section>
 
         <section id="awards"><div class="wrap">
             <h2>Awards &amp; Recognition</h2>
-            <div>
-                <h3>Professional Awards</h3>
-                <table>
-                    <thead><tr><th>Year</th><th>Award</th></tr></thead>
-                    <tbody>
-                        <tr><td>2022</td><td>Professional Technologist</td></tr>
-                        <tr><td>2019</td><td>Graduate Technologist</td></tr>
-                        <tr><td>2014</td><td>Graduate Engineer</td></tr>
-                    </tbody>
-                </table>
-                <h3>Research Awards</h3>
-                <ul class="plain">
-                    <li>Ekspo Rekacipta UniMAP (EREKA 2025) <span class="tag">Gold</span><br>Adaptive Water Cooling System for Photovoltaic Modules Using AI Optimization</li>
+            <h3>Professional Awards</h3>
+            <div class="board">
+                <div class="bar" aria-hidden="true"><span>Award</span><span>Year</span></div>
+                <ul>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🏅</span>
+                    <span class="main"><span class="t">Professional Technologist</span><span class="s">Professional Award</span></span>
+                    <span class="side"><span class="pill">2022</span></span>
+                    <span class="more" hidden><span data-k="Year">2022</span><span data-k="Category">Professional Award</span></span>
+                </button></li>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🛠️</span>
+                    <span class="main"><span class="t">Graduate Technologist</span><span class="s">Professional Award</span></span>
+                    <span class="side"><span class="pill">2019</span></span>
+                    <span class="more" hidden><span data-k="Year">2019</span><span data-k="Category">Professional Award</span></span>
+                </button></li>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">⚙️</span>
+                    <span class="main"><span class="t">Graduate Engineer</span><span class="s">Professional Award</span></span>
+                    <span class="side"><span class="pill">2014</span></span>
+                    <span class="more" hidden><span data-k="Year">2014</span><span data-k="Category">Professional Award</span></span>
+                </button></li>
+                </ul>
+            </div>
+            <h3>Research Awards</h3>
+            <div class="board">
+                <div class="bar" aria-hidden="true"><span>Project</span><span>Award</span></div>
+                <ul>
+                <li><button type="button" class="item orange" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🏆</span>
+                    <span class="main"><span class="t">Adaptive Water Cooling System for Photovoltaic Modules Using AI Optimization</span><span class="s">Ekspo Rekacipta UniMAP (EREKA 2025)</span></span>
+                    <span class="side"><span class="pill">Gold</span><span class="n">2025</span></span>
+                    <span class="more" hidden><span data-k="Event">Ekspo Rekacipta UniMAP (EREKA 2025)</span><span data-k="Award">Gold</span><span data-k="Category">Research Award</span></span>
+                </button></li>
                 </ul>
             </div>
         </div></section>
 
         <section id="research"><div class="wrap">
             <h2>Research Activities</h2>
-            <div>
-                <h3>Research Grants</h3>
-                <table>
-                    <thead><tr><th>Year</th><th>Grant Details</th><th>Role</th></tr></thead>
-                    <tbody>
-                        <tr><td>2026-2027</td><td>Pilot Project UniMAP-Thursinar-ATAM: Sistem Automatik Akuakultur-Pertanian Untuk Komuniti Asnaf (Industry/External, RM 11,025)</td><td>Co-Researcher</td></tr>
-                        <tr><td>2026-2027</td><td>Towards Greener Agriculture: Intelligent Irrigation with Solar Panel Cooling and Self-Cleaning Solutions (International, RM 38,198.60)</td><td>Co-Researcher</td></tr>
-                        <tr><td>2025-2027</td><td>INSPIRE Grant 2/2025: Innovative Water Monitoring Management - Real Time Solutions for UniCITY's Water Supply (University, RM 10,000)</td><td>Co-Researcher</td></tr>
-                        <tr><td>2025-2027</td><td>IMaP Grant 2/2024: Design and Development of Testing Tool for Solar Harvesting Application (Government RM 85,000 and Industry RM 15,000, total RM 100,000)</td><td>Co-Researcher (PV field researcher)</td></tr>
-                    </tbody>
-                </table>
-                <h3>Professional Appointments</h3>
-                <table>
-                    <thead><tr><th>Date</th><th>Position</th><th>Organization</th></tr></thead>
-                    <tbody>
-                        <tr><td>March 2019 - Sept 2020</td><td>Program Chairman</td><td>Center for Diploma Studies, UniMAP</td></tr>
-                    </tbody>
-                </table>
+            <h3>Research Grants</h3>
+            <div class="board">
+                <div class="bar" aria-hidden="true"><span>Grant</span><span>Type and amount</span></div>
+                <ul>
+                <li><button type="button" class="item orange" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🐟</span>
+                    <span class="main"><span class="t">Pilot Project UniMAP-Thursinar-ATAM: Sistem Automatik Akuakultur-Pertanian Untuk Komuniti Asnaf</span><span class="s">Co-Researcher · 2026-2027</span></span>
+                    <span class="side"><span class="pill">Industry/External</span><span class="n">RM 11,025</span></span>
+                    <span class="more" hidden><span data-k="Role">Co-Researcher</span><span data-k="Type">Industry/External</span><span data-k="Amount">RM 11,025</span><span data-k="Start">1 October 2026</span><span data-k="End">30 September 2027</span></span>
+                </button></li>
+                <li><button type="button" class="item green" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🌱</span>
+                    <span class="main"><span class="t">Towards Greener Agriculture: Intelligent Irrigation with Solar Panel Cooling and Self-Cleaning Solutions</span><span class="s">Co-Researcher · 2026-2027</span></span>
+                    <span class="side"><span class="pill">International</span><span class="n">RM 38,198.60</span></span>
+                    <span class="more" hidden><span data-k="Role">Co-Researcher</span><span data-k="Type">International</span><span data-k="Amount">RM 38,198.60</span><span data-k="Start">1 April 2026</span><span data-k="End">31 March 2027</span></span>
+                </button></li>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">💧</span>
+                    <span class="main"><span class="t">INSPIRE Grant 2/2025: Innovative Water Monitoring Management - Real Time Solutions for UniCITY's Water Supply</span><span class="s">Co-Researcher · 2025-2027</span></span>
+                    <span class="side"><span class="pill">University</span><span class="n">RM 10,000</span></span>
+                    <span class="more" hidden><span data-k="Role">Co-Researcher</span><span data-k="Type">University</span><span data-k="Amount">RM 10,000</span><span data-k="Start">1 October 2025</span><span data-k="End">31 March 2027</span></span>
+                </button></li>
+                <li><button type="button" class="item green" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">☀️</span>
+                    <span class="main"><span class="t">IMaP Grant 2/2024: Design and Development of Testing Tool for Solar Harvesting Application</span><span class="s">Co-Researcher (PV field researcher) · 2025-2027</span></span>
+                    <span class="side"><span class="pill">Government + Industry</span><span class="n">RM 100,000</span></span>
+                    <span class="more" hidden><span data-k="Role">Co-Researcher (PV field researcher)</span><span data-k="Type">Government + Industry</span><span data-k="Amount">RM 100,000 (Government RM 85,000, Industry RM 15,000)</span><span data-k="Start">7 March 2025</span><span data-k="End">6 March 2027</span></span>
+                </button></li>
+                </ul>
+            </div>
+            <h3>Professional Appointments</h3>
+            <div class="board">
+                <div class="bar" aria-hidden="true"><span>Position</span><span>Period</span></div>
+                <ul>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🏛️</span>
+                    <span class="main"><span class="t">Program Chairman</span><span class="s">Center for Diploma Studies, UniMAP</span></span>
+                    <span class="side"><span class="pill">2019-2020</span><span class="n">March 2019 - Sept 2020</span></span>
+                    <span class="more" hidden><span data-k="Organization">Center for Diploma Studies, UniMAP</span><span data-k="Period">March 2019 - Sept 2020</span></span>
+                </button></li>
+                </ul>
             </div>
         </div></section>
 
         <section id="publications"><div class="wrap">
             <h2>Publications</h2>
-            <div>
-                <h3>Profiles</h3>
-                <p class="profiles">
-                    <a href="https://www.scopus.com/authid/detail.uri?authorId=57216323171" target="_blank" rel="noopener">Scopus Profile</a>
-                    <a href="https://scholar.google.com/citations?user=Cbzq4fQAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar Profile</a>
-                    <a href="https://www.researchgate.net/profile/Mohamad-Abdul-Rahim" target="_blank" rel="noopener">ResearchGate Profile</a>
-                </p>
-                <h3>Selected Publications</h3>
-                <ol class="pubs">
-                    <li><time>2025</time><span>Experimental investigation on improving photovoltaic module efficiency using adaptive fuzzy-PID water cooling <b class="tag">WOS Q2</b></span></li>
-                    <li><time>2025</time><span>Application of Sewing Training-Based Optimization in Generating Effective Input-Output Relation-Based for the T-Way Test Suite Generation Strategies</span></li>
-                    <li><time>2024</time><span>Modeling, experimental investigation and real-time control of active water cooling system for photovoltaic module <b class="tag">WOS Q3</b></span></li>
-                    <li><time>2024</time><span>Review of Control Strategies for Improving the Photovoltaic Electrical Efficiency by Hybrid Active Cooling</span></li>
-                    <li><time>2022</time><span>Fundamental study on the impacts of water-cooling and accumulated dust on photovoltaic module performance</span></li>
-                    <li><time>2021</time><span>Power Generation Improvement using Active Water Cooling for Photovoltaic (PV) Panel</span></li>
-                    <li><time>2021</time><span>Water-Based Energy Production Using PI Controller</span></li>
-                    <li><time>2020</time><span>Determination of soft starter firing angle performance to mitigate motor high inrush current using current limitation method</span></li>
-                    <li><time>2020</time><span>Technologies of solar tracking systems: A review</span></li>
-                    <li><time>2020</time><span>Critical review: Adaptive pole assignment PID controller on DC-DC converters</span></li>
-                    <li><time>2019</time><span>New bio-based nanolubricants for turning of Inconel 718 towards improvement of tool wear resistance and specific cutting energy</span></li>
-                </ol>
+            <p class="profiles">
+                <a href="https://www.scopus.com/authid/detail.uri?authorId=57216323171" target="_blank" rel="noopener">Scopus Profile</a>
+                <a href="https://scholar.google.com/citations?user=Cbzq4fQAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar Profile</a>
+                <a href="https://www.researchgate.net/profile/Mohamad-Abdul-Rahim" target="_blank" rel="noopener">ResearchGate Profile</a>
+            </p>
+            <h3>Selected Publications</h3>
+            <div class="board">
+                <div class="bar" aria-hidden="true"><span>Paper</span><span>Type and year</span></div>
+                <ul>
+                <li><button type="button" class="item green" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">☀️</span>
+                    <span class="main"><span class="t">Experimental investigation on improving photovoltaic module efficiency using adaptive fuzzy-PID water cooling</span><span class="s">Solar Energy</span></span>
+                    <span class="side"><span class="pill">WOS Q2</span><span class="n">2025</span></span>
+                    <span class="more" hidden><span data-k="Authors">Mohamad Shukor bin Abdul Rahim, Mohammad Faridun Naim bin Tajuddin, Mohd Sazli Saad, Md Hasanuzzaman, Mohd Zamri Zahir Ahmad, Ahmad Ashraf Abdul Halim, Ernie Che Mid</span><span data-k="Published in">Solar Energy, 300, 113828</span><span data-k="Year">2025</span><span data-k="Index">WOS Q2</span><a data-label="Open paper" href="https://www.sciencedirect.com/science/article/pii/S0038092X25005912"></a></span>
+                </button></li>
+                <li><button type="button" class="item orange" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🧪</span>
+                    <span class="main"><span class="t">Application of Sewing Training-Based Optimization in Generating Effective Input-Output Relation-Based for the T-Way Test Suite Generation Strategies</span><span class="s">International Exchange and Innovation Conference on Engineering &amp; Sciences</span></span>
+                    <span class="side"><span class="pill">Conference</span><span class="n">2025</span></span>
+                    <span class="more" hidden><span data-k="Authors">Murad Muhammad Hasan Salih Al-Walidi, Ahmad Ashraf Abdul Halim, Mohd Zamri Bin Zahir Ahmad, Nuraminah Ramli, Hasneeza Liza Zakaria, Muhammad Aiman bin Mohd Asyraf, Mohamad Shukor Abdul Rahim</span><span data-k="Published in">International Exchange and Innovation Conference on Engineering &amp; Sciences, 11, 798-805</span><span data-k="Year">2025</span><a data-label="Open paper" href="https://catalog.lib.kyushu-u.ac.jp/ja/recordID/7395604/?repository=yes"></a></span>
+                </button></li>
+                <li><button type="button" class="item green" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">💧</span>
+                    <span class="main"><span class="t">Modeling, experimental investigation and real-time control of active water cooling system for photovoltaic module</span><span class="s">Energy Sources, Part A: Recovery, Utilization, and Environmental Effects</span></span>
+                    <span class="side"><span class="pill">WOS Q3</span><span class="n">2024</span></span>
+                    <span class="more" hidden><span data-k="Authors">Mohamad Shukor Abdul Rahim, Mohammad Faridun Naim Bin Tajuddin, Mohd Sazli Saad, Md Hasanuzzaman, Azralmukmin Azmi, Mohd Fayzul Bin Mohammed</span><span data-k="Published in">Energy Sources, Part A: Recovery, Utilization, and Environmental Effects, 46 (1), 3979-3995</span><span data-k="Year">2024</span><span data-k="Index">WOS Q3</span><a data-label="Open paper" href="https://doi.org/10.1080/15567036.2024.2326194"></a></span>
+                </button></li>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🎛️</span>
+                    <span class="main"><span class="t">Review of Control Strategies for Improving the Photovoltaic Electrical Efficiency by Hybrid Active Cooling</span><span class="s">Journal of Advanced Research in Fluid Mechanics and Thermal Sciences</span></span>
+                    <span class="side"><span class="pill">Journal</span><span class="n">2024</span></span>
+                    <span class="more" hidden><span data-k="Authors">Zahratul Laily Edaris, Mohd Sazli Saad, Mohammad Faridun Naim Tajuddin, Mohamad Shukor Abdul Rahim, Md Hazrat Ali</span><span data-k="Published in">Journal of Advanced Research in Fluid Mechanics and Thermal Sciences, 117 (2), 192-210</span><span data-k="Year">2024</span><a data-label="Open paper" href="https://research.nu.edu.kz/ru/publications/review-of-control-strategies-for-improving-the-photovoltaic-elect/"></a></span>
+                </button></li>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🌫️</span>
+                    <span class="main"><span class="t">Fundamental study on the impacts of water-cooling and accumulated dust on photovoltaic module performance</span><span class="s">International Journal of Power Electronics and Drive Systems</span></span>
+                    <span class="side"><span class="pill">Journal</span><span class="n">2022</span></span>
+                    <span class="more" hidden><span data-k="Authors">Fawaz Ahmed Ali Alwesabi, Ali Saleh Aziz, Mohamad Shukor Abdul Rahim, Mohammad Faridun Naim Tajuddin, Mohd Fayzul Mohammed, Azralmukmin Azmi, Chris Satterlee, Shahrin Md Ayob, Tole Sutikno</span><span data-k="Published in">International Journal of Power Electronics and Drive Systems, 13 (4), 2421</span><span data-k="Year">2022</span><a data-label="Open paper" href="https://pdfs.semanticscholar.org/a470/7f46f6238b5e02164b15562f2c202a276872.pdf"></a></span>
+                </button></li>
+                <li><button type="button" class="item orange" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">⚡</span>
+                    <span class="main"><span class="t">Power Generation Improvement using Active Water Cooling for Photovoltaic (PV) Panel</span><span class="s">2021 Fourth International Conference on Electrical, Computer and Communication Technologies (ICECCT)</span></span>
+                    <span class="side"><span class="pill">Conference</span><span class="n">2021</span></span>
+                    <span class="more" hidden><span data-k="Authors">Mohamad Shukor Bin Abdul Rahim, Mohammad Faridun Naim Bin Tajuddin, Mohd Sazli Saad, C Nalini, Zahratul Laili Bt Edaris, Md Hasanuzzaman</span><span data-k="Published in">2021 Fourth International Conference on Electrical, Computer and Communication Technologies (ICECCT), 1-6</span><span data-k="Year">2021</span><a data-label="Open paper" href="https://ieeexplore.ieee.org/abstract/document/9616889/"></a></span>
+                </button></li>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🚰</span>
+                    <span class="main"><span class="t">Water-Based Energy Production Using PI Controller</span><span class="s">Publication</span></span>
+                    <span class="side"><span class="pill">2021</span></span>
+                    <span class="more" hidden><span data-k="Year">2021</span></span>
+                </button></li>
+                <li><button type="button" class="item orange" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🔌</span>
+                    <span class="main"><span class="t">Determination of soft starter firing angle performance to mitigate motor high inrush current using current limitation method</span><span class="s">IOP Conference Series: Materials Science and Engineering</span></span>
+                    <span class="side"><span class="pill">Conference</span><span class="n">2020</span></span>
+                    <span class="more" hidden><span data-k="Authors">Mohamad Shukor Abdul Rahim, Muhammad Mokhzaini Azizan, Mohd Irwan Yusoff, Mohd Hafizuddin Mat, Nur Irwany Binti Ahmad, Noor Fazliana Binti Fadzail, Suhaireza Binti Md Esa</span><span data-k="Published in">IOP Conference Series: Materials Science and Engineering, 767 (1), 012025</span><span data-k="Year">2020</span><a data-label="Open paper" href="https://iopscience.iop.org/article/10.1088/1757-899X/767/1/012025/meta"></a></span>
+                </button></li>
+                <li><button type="button" class="item orange" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🧭</span>
+                    <span class="main"><span class="t">Technologies of solar tracking systems: A review</span><span class="s">IOP Conference Series: Materials Science and Engineering</span></span>
+                    <span class="side"><span class="pill">Conference</span><span class="n">2020</span></span>
+                    <span class="more" hidden><span data-k="Authors">AR Amelia, YM Irwan, I Safwati, WZ Leow, Mohd Hafizuddin Mat, Mohd Shukor Abdul Rahim</span><span data-k="Published in">IOP Conference Series: Materials Science and Engineering, 767 (1), 012052</span><span data-k="Year">2020</span><a data-label="Open paper" href="https://iopscience.iop.org/article/10.1088/1757-899X/767/1/012052/meta"></a></span>
+                </button></li>
+                <li><button type="button" class="item orange" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">📈</span>
+                    <span class="main"><span class="t">Critical review: Adaptive pole assignment PID controller on DC-DC converters</span><span class="s">IOP Conference Series: Materials Science and Engineering</span></span>
+                    <span class="side"><span class="pill">Conference</span><span class="n">2020</span></span>
+                    <span class="more" hidden><span data-k="Authors">AWN Husna, MH Mat, MNM Yasin, M Jusoh, YM Irwan, MS Abdul Rahim, S Md Esa</span><span data-k="Published in">IOP Conference Series: Materials Science and Engineering, 767 (1), 012039</span><span data-k="Year">2020</span><a data-label="Open paper" href="https://iopscience.iop.org/article/10.1088/1757-899X/767/1/012039/meta"></a></span>
+                </button></li>
+                <li><button type="button" class="item orange" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🔩</span>
+                    <span class="main"><span class="t">New bio-based nanolubricants for turning of Inconel 718 towards improvement of tool wear resistance and specific cutting energy</span><span class="s">IOP Conference Series: Materials Science and Engineering</span></span>
+                    <span class="side"><span class="pill">Conference</span><span class="n">2019</span></span>
+                    <span class="more" hidden><span data-k="Authors">Mohd Asyraf Mahboob Ali, Azwan Iskandar Azmi, Mohd Zahiruddin Mohd Zain, Muhamad Nasir Murad, Ahmad Nabil Mohd Khalil, Mohd Shukor Abd Rahim</span><span data-k="Published in">IOP Conference Series: Materials Science and Engineering, 670 (1), 012007</span><span data-k="Year">2019</span><a data-label="Open paper" href="https://iopscience.iop.org/article/10.1088/1757-899X/670/1/012007/meta"></a></span>
+                </button></li>
+                </ul>
             </div>
         </div></section>
 
         <section id="teaching"><div class="wrap">
             <h2>Teaching Experience</h2>
-            <div>
-                <h3>Undergraduate Courses</h3>
-                <table>
-                    <thead><tr><th>Session</th><th>Course Code</th><th>Course Name</th></tr></thead>
-                    <tbody>
-                        <tr><td>2019/20</td><td>DET 115</td><td>Electronic Devices</td></tr>
-                        <tr><td>2019/20</td><td>DET 218</td><td>Analogue Electronics</td></tr>
-                        <tr><td>2018/19</td><td>DET 117</td><td>Automatic Computer Aided Drafting (AUTOCAD)</td></tr>
-                        <tr><td>2018/19</td><td>DET 218</td><td>Analogue Electronics</td></tr>
-                        <tr><td>2017/18</td><td>DET 115</td><td>Electronic Devices</td></tr>
-                        <tr><td>2017/18</td><td>DET 205</td><td>Electrical Machine and Applications 2</td></tr>
-                        <tr><td>2016/17</td><td>DET 115</td><td>Electronic Devices</td></tr>
-                        <tr><td>2016/17</td><td>DET 116</td><td>Computer Programming</td></tr>
-                    </tbody>
-                </table>
+            <h3>Undergraduate Courses</h3>
+            <div class="board">
+                <div class="bar" aria-hidden="true"><span>Course</span><span>Session</span></div>
+                <ul>
+                <li><button type="button" class="item green" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🖥️</span>
+                    <span class="main"><span class="t">Monitoring System Integration</span><span class="s">EMT30205</span></span>
+                    <span class="side"><span class="pill">2026/27</span><span class="n">Semester 1</span></span>
+                    <span class="more" hidden><span data-k="Academic session">Semester 1, 2026/27</span><span data-k="Course code">EMT30205</span><span data-k="Programme">Bachelor of Technology in Electrical System Maintenance with Honours</span><a data-label="Open course notes" href="https://shukorrahim.github.io/EMT30205/"></a></span>
+                </button></li>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🔋</span>
+                    <span class="main"><span class="t">Electronic Devices</span><span class="s">DET 115</span></span>
+                    <span class="side"><span class="pill">2019/20</span></span>
+                    <span class="more" hidden><span data-k="Academic session">2019/20</span><span data-k="Course code">DET 115</span></span>
+                </button></li>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">📻</span>
+                    <span class="main"><span class="t">Analogue Electronics</span><span class="s">DET 218</span></span>
+                    <span class="side"><span class="pill">2019/20</span></span>
+                    <span class="more" hidden><span data-k="Academic session">2019/20</span><span data-k="Course code">DET 218</span></span>
+                </button></li>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">📐</span>
+                    <span class="main"><span class="t">Automatic Computer Aided Drafting (AUTOCAD)</span><span class="s">DET 117</span></span>
+                    <span class="side"><span class="pill">2018/19</span></span>
+                    <span class="more" hidden><span data-k="Academic session">2018/19</span><span data-k="Course code">DET 117</span></span>
+                </button></li>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">📻</span>
+                    <span class="main"><span class="t">Analogue Electronics</span><span class="s">DET 218</span></span>
+                    <span class="side"><span class="pill">2018/19</span></span>
+                    <span class="more" hidden><span data-k="Academic session">2018/19</span><span data-k="Course code">DET 218</span></span>
+                </button></li>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🔋</span>
+                    <span class="main"><span class="t">Electronic Devices</span><span class="s">DET 115</span></span>
+                    <span class="side"><span class="pill">2017/18</span></span>
+                    <span class="more" hidden><span data-k="Academic session">2017/18</span><span data-k="Course code">DET 115</span></span>
+                </button></li>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">⚙️</span>
+                    <span class="main"><span class="t">Electrical Machine and Applications 2</span><span class="s">DET 205</span></span>
+                    <span class="side"><span class="pill">2017/18</span></span>
+                    <span class="more" hidden><span data-k="Academic session">2017/18</span><span data-k="Course code">DET 205</span></span>
+                </button></li>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🔋</span>
+                    <span class="main"><span class="t">Electronic Devices</span><span class="s">DET 115</span></span>
+                    <span class="side"><span class="pill">2016/17</span></span>
+                    <span class="more" hidden><span data-k="Academic session">2016/17</span><span data-k="Course code">DET 115</span></span>
+                </button></li>
+                <li><button type="button" class="item blue" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">💻</span>
+                    <span class="main"><span class="t">Computer Programming</span><span class="s">DET 116</span></span>
+                    <span class="side"><span class="pill">2016/17</span></span>
+                    <span class="more" hidden><span data-k="Academic session">2016/17</span><span data-k="Course code">DET 116</span></span>
+                </button></li>
+                </ul>
             </div>
         </div></section>
 
         <section id="supervision"><div class="wrap">
             <h2>Student Supervision</h2>
-            <div>
-                <h3>Final Year Projects</h3>
-                <table>
-                    <thead><tr><th>Year</th><th>Project Title</th><th>Student</th><th>Status</th></tr></thead>
-                    <tbody>
-                        <tr><td>2017</td><td>Power Saving System And Visitor Counter</td><td>Ummi Sufiyah Binti Mokhtar</td><td>Graduated</td></tr>
-                        <tr><td>2017</td><td>Analog Capacitance Meter</td><td>Umi Kalsom Binti Nasri</td><td>Graduated</td></tr>
-                        <tr><td>2017</td><td>Street Light Glows On Detecting Vehicle Movements</td><td>Syaridatul Athirah Bt Zulkifli</td><td>Graduated</td></tr>
-                        <tr><td>2017</td><td>Temperature Based Fan Speed Control</td><td>Wan Muhammad Izzuddin Bin Wan Zahalan</td><td>Graduated</td></tr>
-                        <tr><td>2017</td><td>Ac Motor Speed Control Using Triac</td><td>Mohammad Azhan Fikry Bin Md Asmadi</td><td>Graduated</td></tr>
-                        <tr><td>2017</td><td>Automatic Charger Battery With Display</td><td>Aina Sabrina Binti Mohamad Iqbal</td><td>Graduated</td></tr>
-                    </tbody>
-                </table>
-                <p class="note">And several more successful supervisions from 2018...</p>
+            <h3>Final Year Projects</h3>
+            <div class="board">
+                <div class="bar" aria-hidden="true"><span>Project and student</span><span>Status</span></div>
+                <ul>
+                <li><button type="button" class="item orange" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">☀️</span>
+                    <span class="main"><span class="t">Performance and Energy Balance Analysis of a PV Cooling System Powered by an Off-Grid Source</span><span class="s">Haziq Syahmi Bin Mohamad Yusof</span></span>
+                    <span class="side"><span class="pill">Ongoing</span><span class="n">2026</span></span>
+                    <span class="more" hidden><span data-k="Student">Haziq Syahmi Bin Mohamad Yusof</span><span data-k="Year">2026</span><span data-k="Status">Ongoing</span><span data-k="Co-supervisor">Dr. Nur Irwany Binti Ahmad</span><span data-k="Field supervisor">Mohd Fayzul Mohammed</span><span data-k="Area">Renewable Energy (hardware/prototype)</span></span>
+                </button></li>
+                <li><button type="button" class="item green" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">💡</span>
+                    <span class="main"><span class="t">Power Saving System And Visitor Counter</span><span class="s">Ummi Sufiyah Binti Mokhtar</span></span>
+                    <span class="side"><span class="pill">Graduated</span><span class="n">2017</span></span>
+                    <span class="more" hidden><span data-k="Student">Ummi Sufiyah Binti Mokhtar</span><span data-k="Year">2017</span><span data-k="Status">Graduated</span></span>
+                </button></li>
+                <li><button type="button" class="item green" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">📟</span>
+                    <span class="main"><span class="t">Analog Capacitance Meter</span><span class="s">Umi Kalsom Binti Nasri</span></span>
+                    <span class="side"><span class="pill">Graduated</span><span class="n">2017</span></span>
+                    <span class="more" hidden><span data-k="Student">Umi Kalsom Binti Nasri</span><span data-k="Year">2017</span><span data-k="Status">Graduated</span></span>
+                </button></li>
+                <li><button type="button" class="item green" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🚗</span>
+                    <span class="main"><span class="t">Street Light Glows On Detecting Vehicle Movements</span><span class="s">Syaridatul Athirah Bt Zulkifli</span></span>
+                    <span class="side"><span class="pill">Graduated</span><span class="n">2017</span></span>
+                    <span class="more" hidden><span data-k="Student">Syaridatul Athirah Bt Zulkifli</span><span data-k="Year">2017</span><span data-k="Status">Graduated</span></span>
+                </button></li>
+                <li><button type="button" class="item green" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🌡️</span>
+                    <span class="main"><span class="t">Temperature Based Fan Speed Control</span><span class="s">Wan Muhammad Izzuddin Bin Wan Zahalan</span></span>
+                    <span class="side"><span class="pill">Graduated</span><span class="n">2017</span></span>
+                    <span class="more" hidden><span data-k="Student">Wan Muhammad Izzuddin Bin Wan Zahalan</span><span data-k="Year">2017</span><span data-k="Status">Graduated</span></span>
+                </button></li>
+                <li><button type="button" class="item green" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🔌</span>
+                    <span class="main"><span class="t">Ac Motor Speed Control Using Triac</span><span class="s">Mohammad Azhan Fikry Bin Md Asmadi</span></span>
+                    <span class="side"><span class="pill">Graduated</span><span class="n">2017</span></span>
+                    <span class="more" hidden><span data-k="Student">Mohammad Azhan Fikry Bin Md Asmadi</span><span data-k="Year">2017</span><span data-k="Status">Graduated</span></span>
+                </button></li>
+                <li><button type="button" class="item green" aria-haspopup="dialog">
+                    <span class="ico" aria-hidden="true">🔋</span>
+                    <span class="main"><span class="t">Automatic Charger Battery With Display</span><span class="s">Aina Sabrina Binti Mohamad Iqbal</span></span>
+                    <span class="side"><span class="pill">Graduated</span><span class="n">2017</span></span>
+                    <span class="more" hidden><span data-k="Student">Aina Sabrina Binti Mohamad Iqbal</span><span data-k="Year">2017</span><span data-k="Status">Graduated</span></span>
+                </button></li>
+                </ul>
             </div>
+            <p class="note">And several more successful supervisions from 2018...</p>
         </div></section>
 
         <section id="contact"><div class="wrap">
             <h2>Contact Information</h2>
-            <dl>
-                <dt>Email</dt><dd><a href="mailto:mshukorrahim@unimap.edu.my">mshukorrahim@unimap.edu.my</a></dd>
-                <dt>Phone</dt><dd><a href="tel:+6049798000">+604 979 8000</a></dd>
-                <dt>Address</dt><dd>FTK Elektrik, Universiti Malaysia Perlis</dd>
-                <dt>Website</dt><dd><a href="https://ftke.unimap.edu.my/" target="_blank" rel="noopener">Faculty Website</a></dd>
-            </dl>
+            <ul class="cards contact">
+                <li><span aria-hidden="true">✉️</span><a href="mailto:mshukorrahim@unimap.edu.my">mshukorrahim@unimap.edu.my</a></li>
+                <li><span aria-hidden="true">📞</span><a href="tel:+6049798000">+604 979 8000</a></li>
+                <li><span aria-hidden="true">📍</span>FTK Elektrik, Universiti Malaysia Perlis</li>
+                <li><span aria-hidden="true">🌐</span><a href="https://ftke.unimap.edu.my/" target="_blank" rel="noopener">Faculty Website</a></li>
+            </ul>
         </div></section>
     </main>
 
@@ -277,29 +532,132 @@
         <p>FKT Elektrik, Universiti Malaysia Perlis</p>
     </div></footer>
 
+    <div id="peek" class="glass" aria-hidden="true"></div>
+    <dialog id="popup" class="glass" aria-labelledby="popup-title"></dialog>
+
     <script>
-        // Highlight the menu item for the section being read
-        const links = [...document.querySelectorAll('.nav a')];
+        const $$ = (q, root = document) => Array.from(root.querySelectorAll(q));
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* Menu: highlight the section being read */
+        const links = $$('.nav a');
         const sections = links.map(a => document.querySelector(a.getAttribute('href')));
         const bar = document.querySelector('.nav ul');
         let current = -1;
-
-        function update() {
-            const line = window.innerHeight * 0.3;
-            let i = sections.findLastIndex(s => s.getBoundingClientRect().top <= line);
-            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) i = sections.length - 1;
+        function updateMenu() {
+            let i = -1;
+            sections.forEach((s, n) => { if (s.getBoundingClientRect().top <= innerHeight * 0.3) i = n; });
+            if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) i = sections.length - 1;
             if (i === current) return;
             current = i;
             links.forEach((a, n) => {
                 a.classList.toggle('active', n === i);
                 if (n === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
             });
-            // Keep the highlighted item visible when the menu overflows on phones
-            if (i >= 0) bar.scrollLeft = links[i].offsetLeft - bar.offsetLeft - (bar.clientWidth - links[i].offsetWidth) / 2;
+            bar.scrollLeft = i < 0 ? 0 : links[i].offsetLeft - (bar.clientWidth - links[i].offsetWidth) / 2;
         }
-        window.addEventListener('scroll', update, { passive: true });
-        window.addEventListener('resize', update);
-        update();
+        addEventListener('scroll', updateMenu, { passive: true });
+        addEventListener('resize', updateMenu);
+        updateMenu();
+
+        /* Popups: details come from the hidden .more block inside each row */
+        const peek = document.getElementById('peek');
+        const popup = document.getElementById('popup');
+        function fill(box, item, titleId) {
+            box.textContent = '';
+            const h = document.createElement('h4');
+            h.textContent = item.querySelector('.t').textContent;
+            if (titleId) h.id = titleId;
+            const dl = document.createElement('dl');
+            $$('.more [data-k]', item).forEach(x => {
+                const dt = document.createElement('dt'), dd = document.createElement('dd');
+                dt.textContent = x.dataset.k;
+                dd.textContent = x.textContent;
+                dl.append(dt, dd);
+            });
+            box.append(h, dl);
+        }
+        function hidePeek() { clearTimeout(peek.timer); peek.classList.remove('on'); }
+        function placePeek(x, y) {
+            const w = peek.offsetWidth, h = peek.offsetHeight;
+            const left = x + 24 + w > innerWidth - 12 ? x - w - 24 : x + 24;
+            peek.style.left = Math.max(12, left) + 'px';
+            peek.style.top = Math.max(70, Math.min(y + 18, innerHeight - h - 12)) + 'px';
+        }
+        $$('.item').forEach(item => {
+            item.addEventListener('pointerenter', ev => {
+                if (ev.pointerType !== 'mouse') return;
+                clearTimeout(peek.timer);
+                peek.timer = setTimeout(() => { fill(peek, item); placePeek(ev.clientX, ev.clientY); peek.classList.add('on'); }, 220);
+            });
+            item.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse') placePeek(ev.clientX, ev.clientY); });
+            item.addEventListener('pointerleave', hidePeek);
+            item.addEventListener('click', () => {
+                if (!popup.showModal) return;
+                hidePeek();
+                fill(popup, item, 'popup-title');
+                const actions = document.createElement('div');
+                actions.className = 'actions';
+                const src = item.querySelector('.more a');
+                if (src) {
+                    const a = document.createElement('a');
+                    a.href = src.href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = src.dataset.label;
+                    actions.append(a);
+                }
+                const close = document.createElement('button');
+                close.type = 'button'; close.textContent = 'Close';
+                close.addEventListener('click', () => popup.close());
+                actions.append(close);
+                popup.append(actions);
+                popup.showModal();
+                popup.scrollTop = 0;
+            });
+        });
+        popup.addEventListener('click', ev => {
+            const r = popup.getBoundingClientRect();
+            if (ev.target === popup && (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom)) popup.close();
+        });
+        addEventListener('scroll', hidePeek, { passive: true });
+
+        if (!calm && 'IntersectionObserver' in window) {
+            /* Typing line in the intro */
+            const typed = document.getElementById('typed');
+            const words = ['Renewable Energy', 'Control, Sensors & Instrumentation', 'AI and Optimization'];
+            let w = 0, n = 0, erasing = false;
+            typed.textContent = '';
+            (function tick() {
+                n += erasing ? -1 : 1;
+                typed.textContent = words[w].slice(0, n);
+                let wait = erasing ? 28 : 65;
+                if (!erasing && n === words[w].length) { erasing = true; wait = 2000; }
+                else if (erasing && n === 0) { erasing = false; w = (w + 1) % words.length; wait = 350; }
+                setTimeout(tick, wait);
+            })();
+
+            /* Section titles type themselves and rows rise in, once */
+            const seen = new IntersectionObserver(list => {
+                list.filter(x => x.isIntersecting).forEach((x, k) => {
+                    seen.unobserve(x.target);
+                    if (x.target.matches('h2')) $$('.ch', x.target).forEach((c, i) => setTimeout(() => c.classList.add('on'), i * 38));
+                    else setTimeout(() => x.target.classList.add('in'), k * 60);
+                });
+            }, { rootMargin: '0px 0px -5% 0px' });
+            $$('h2').forEach(h => {
+                const text = h.textContent;
+                h.setAttribute('aria-label', text);
+                h.textContent = '';
+                text.split(' ').forEach((word, i) => {
+                    if (i) h.append(' ');
+                    const s = document.createElement('span');
+                    s.setAttribute('aria-hidden', 'true');
+                    s.style.whiteSpace = 'nowrap';
+                    Array.from(word).forEach(c => { const l = document.createElement('span'); l.className = 'ch'; l.textContent = c; s.append(l); });
+                    h.append(s);
+                });
+                seen.observe(h);
+            });
+            $$('.board li, .cards li').forEach(el => { el.classList.add('rise'); seen.observe(el); });
+        }
     </script>
 </body>
 </html>
